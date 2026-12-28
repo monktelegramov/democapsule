@@ -120,11 +120,13 @@ export async function start(c: Config, revision: string) {
   window.fetch = async (input, init) => {
     const req = new Request(input, init);
     const dest = new URL(req.url);
-    if (dest.origin !== location.origin)
+    if (dest.origin !== location.origin) {
+      window.dispatchEvent(new Event("democapsule:blocked"));
       return Response.json(
         { error: "External connection blocked" },
         { status: 403 },
       );
+    }
     const headers = new Headers();
     headers.set("Content-Type", "application/json");
     return send(prefix.href + dest.pathname.slice(1) + dest.search, {
@@ -144,8 +146,10 @@ export async function start(c: Config, revision: string) {
     async: boolean = true,
   ) {
     const dest = new URL(target, location.href);
-    if (dest.origin !== location.origin)
+    if (dest.origin !== location.origin) {
+      window.dispatchEvent(new Event("democapsule:blocked"));
       throw Error("External connection blocked");
+    }
     open.call(
       this,
       method,

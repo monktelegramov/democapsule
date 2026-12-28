@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { chromium, type Page } from "playwright";
 import { files } from "../vite-plugin/index.js";
-import { initial, type Config } from "../core/index.js";
+import { generate, initial, type Config } from "../core/index.js";
 import { extname } from "node:path";
 import assert from "node:assert/strict";
 export async function serve(dir: string, port = 0) {
@@ -18,8 +18,9 @@ export async function serve(dir: string, port = 0) {
     ".mp4": "video/mp4",
   };
   const server = createServer((req, res) => {
+    const urlPath = new URL(req.url!, "http://localhost").pathname.slice(1);
     const path =
-      new URL(req.url!, "http://localhost").pathname.slice(1) || "index.html";
+      !urlPath || urlPath.endsWith("/") ? urlPath + "index.html" : urlPath;
     if (path === "favicon.ico") {
       res.writeHead(204).end();
       return;
@@ -70,8 +71,15 @@ export async function verify(dir: string, c: Config) {
         r.request().url().startsWith(server.url) ? r.continue() : r.abort(),
       );
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.addEventListener("democapsule:blocked", () =>
+          console.error("DemoCapsule blocked a connection"),
+        );
+      });
       page.on("pageerror", (err) => violations.push(err.message));
       page.on("console", (m) => {
+        if (m.text() === "DemoCapsule blocked a connection")
+          violations.push("blocked external API attempt");
         if (/Content Security Policy/i.test(m.text()))
           violations.push("CSP violation");
       });
@@ -84,9 +92,14 @@ export async function verify(dir: string, c: Config) {
         }, path);
       assert.equal((await request("/api/__unknown_demo_probe__"))[0], 404);
       for (const name of Object.keys(c.scenarios)) {
-        const selected = page.getByLabel("Starting state");
+        const selected = page
+          .locator("#democapsule")
+          .getByLabel("Starting state");
         if ((await selected.inputValue()) !== name) {
-          await page.getByText("Controls", { exact: true }).click();
+          await page
+            .locator("#democapsule")
+            .getByText("Controls", { exact: true })
+            .click();
           await Promise.all([
             page.waitForEvent("load"),
             selected.selectOption(name),
@@ -100,7 +113,41 @@ export async function verify(dir: string, c: Config) {
           )
             continue;
           assert.deepEqual(await request(path), [200, rows]);
-          await page.reload();
+          const resource = c.resources[path];
+          const writable =
+            resource.allow.includes("create") && !c.responses["POST " + path];
+          if (writable) {
+            const [probe] = generate({ ...resource, count: 1 }, c.seed + 1);
+            const result = await page.evaluate(
+              async ({ path, probe }) => {
+                const { id: _id, ...data } = probe;
+                const response = await fetch(path, {
+                  method: "POST",
+                  body: JSON.stringify(data),
+                });
+                return {
+                  status: response.status,
+                  record: await response.json(),
+                };
+              },
+              { path, probe },
+            );
+            assert.equal(result.status, 201);
+            assert.deepEqual(result.record, { ...probe, id: result.record.id });
+            await page.reload();
+            await ready(page);
+            assert.deepEqual(await request(path), [
+              200,
+              [...rows, result.record],
+            ]);
+            await Promise.all([
+              page.waitForEvent("load"),
+              page
+                .locator("#democapsule")
+                .getByText("Reset demo", { exact: true })
+                .click(),
+            ]);
+          } else await page.reload();
           await ready(page);
           assert.deepEqual(await request(path), [200, rows]);
         }

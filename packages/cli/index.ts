@@ -6,6 +6,8 @@ import {
   existsSync,
   mkdtempSync,
   readdirSync,
+  renameSync,
+  rmSync,
 } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -101,7 +103,13 @@ cli
 cli.command("export").action(async () => {
   const dir = await make();
   const out = join(dir, "..", "demo.zip");
-  writeFileSync(out, zipSync(files(dir), { level: 6 }));
+  const tmp = out + "." + crypto.randomUUID();
+  try {
+    writeFileSync(tmp, zipSync(files(dir), { level: 6 }), { flag: "wx" });
+    renameSync(tmp, out);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
   console.log(out);
 });
 async function preview(dir: string, port: string) {
