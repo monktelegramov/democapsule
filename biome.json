@@ -1,0 +1,22 @@
+{
+  "files": {
+    "includes": [
+      "packages/**/*.ts",
+      "examples/*/src/**",
+      "tests/**",
+      "scripts/**/*.mjs",
+      "!**/.democapsule/**"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useTemplate": "off",
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      }
+    }
+  }
+}

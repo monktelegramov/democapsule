@@ -67,8 +67,10 @@ export function validate(r: Resource, input: unknown) {
   return z.object(shape).strict().safeParse(input);
 }
 export function generate(r: Resource, seed: number): Row[] {
-  const random = () =>
-    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
   return Array.from({ length: r.count }, (_, i) =>
     Object.fromEntries(
       Object.entries(r.fields).map(([k, f]) => {

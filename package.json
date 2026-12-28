@@ -14,7 +14,7 @@
   },
   "files": [
     "dist",
-    "examples/*/src",
+    "examples/*/src/**/*",
     "examples/*/index.html",
     "examples/*/democapsule.json",
     "examples/*/package.json",
@@ -55,3 +55,4 @@
     "prettier": "^3.7.4"
   }
 }
+

@@ -61,6 +61,7 @@ function cover(n: string) {
       ) : (
         Array.from({ length: 24 }, (_, i) => (
           <ellipse
+            // biome-ignore lint/suspicious/noArrayIndexKey: Fixed decorative paths never reorder.
             key={i}
             cx={100 + i * 4}
             cy="55"
@@ -113,8 +114,8 @@ function Board() {
       wait(false);
     }
   }
-  useEffect(() => {
-    void api();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Fetch the initial snapshot once on mount.
+useEffect(() => {void api();
   }, []);
   function add(status = "Backlog") {
     select({
@@ -136,7 +137,7 @@ function Board() {
         <span>/</span>
         <Users size={16} /> Studio <ChevronRight size={14} />{" "}
         <strong>Launch</strong>
-        <button
+        <button type="button"
           className="theme"
           aria-label="Toggle theme"
           onClick={() => theme(!dark)}
@@ -151,15 +152,15 @@ function Board() {
             <small>PRODUCT TEAM　 /　 Q3</small>
             <h1>Launch board</h1>
           </div>
-          <button className="primary" onClick={() => add()}>
+          <button type="button" className="primary" onClick={() => add()}>
             <Plus /> New task
           </button>
         </div>
         <nav>
-          <button className={!list ? "active" : ""} onClick={() => view(false)}>
+          <button type="button" className={!list ? "active" : ""} onClick={() => view(false)}>
             <Columns3 /> Board
           </button>
-          <button className={list ? "active" : ""} onClick={() => view(true)}>
+          <button type="button" className={list ? "active" : ""} onClick={() => view(true)}>
             <List /> List
           </button>
           <label>
@@ -185,7 +186,7 @@ function Board() {
         </nav>
         {error && !edit && (
           <p role="alert">
-            {error} <button onClick={() => api()}>Refresh</button>
+            {error} <button type="button" onClick={() => api()}>Refresh</button>
           </p>
         )}
         <div className={list ? "list" : "board"}>
@@ -201,6 +202,7 @@ function Board() {
                   .includes(q.toLowerCase()),
             );
             return (
+              // biome-ignore lint/a11y/noStaticElementInteractions: Drag target supplements the keyboard-accessible status selector.
               <section
                 key={s}
                 data-lane={s}
@@ -224,12 +226,12 @@ function Board() {
                   />
                   {s}
                   <em>{rows.length}</em>
-                  <button aria-label={"Add to " + s} onClick={() => add(s)}>
+                  <button type="button" aria-label={"Add to " + s} onClick={() => add(s)}>
                     <Plus />
                   </button>
                 </h2>
                 {rows.map((t) => (
-                  <button
+                  <button type="button"
                     key={t.id}
                     className="task"
                     draggable
@@ -261,7 +263,7 @@ function Board() {
                   </button>
                 ))}
                 {!rows.length && (
-                  <button className="empty" onClick={() => add(s)}>
+                  <button type="button" className="empty" onClick={() => add(s)}>
                     <Plus />
                     Add a task
                   </button>
@@ -337,3 +339,6 @@ function Board() {
   );
 }
 createRoot(document.getElementById("root")!).render(<Board />);
+
+
+
