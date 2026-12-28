@@ -48,6 +48,7 @@ export function capsulePlugin(config: Config): Plugin {
         const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? [];
         const src = scripts[0]?.match(/src="(\.\/assets\/[\w.-]+\.js)"/)?.[1];
         if (
+          !/<head[\s>]/i.test(html) ||
           !src ||
           scripts.length !== 1 ||
           /<base\b|\s(?:src|href)=["'](?:https?:)?\/\//i.test(html)
@@ -75,7 +76,11 @@ export function capsulePlugin(config: Config): Plugin {
       },
     },
     generateBundle() {
-      for (const fileName of ["browser.js", "mockServiceWorker.js"])
+      for (const fileName of [
+        "browser.js",
+        "mockServiceWorker.js",
+        "runtime-licenses.md",
+      ])
         this.emitFile({
           type: "asset",
           fileName,
@@ -123,7 +128,12 @@ export async function buildDemo(
       base: "./",
       plugins: [capsulePlugin(config)],
       logLevel: "error",
-      build: { outDir: stage, emptyOutDir: false, sourcemap: false },
+      build: {
+        license: { fileName: "app-licenses.md" },
+        outDir: stage,
+        emptyOutDir: false,
+        sourcemap: false,
+      },
     });
     files(stage);
     if (existsSync(dest)) rmSync(dest, { recursive: true });

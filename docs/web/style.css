@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --paper: #0e0e12;
+  --ink: #f7f6fc;
+  --muted: #adaeba;
+  --line: #ffffff21;
+  --violet: #b29aff;
+  --panel: #1b1b22;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+body.light {
+  --paper: #f7f6fa;
+  --ink: #121118;
+  --muted: #575662;
+  --line: #0002;
+  --violet: #6842d6;
+  --panel: white;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.18s;
+}
+button {
+  background: none;
+  border: none;
+}
+button:hover,
+a:hover {
+  color: var(--violet);
+}
+header,
+footer,
+main {
+  max-width: 1280px;
+  width: 92%;
+  margin: auto;
+}
+header,
+footer,
+nav,
+.brand,
+.links,
+.switch,
+.version,
+.code {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  height: 82px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  gap: 7px;
+}
+nav {
+  gap: 26px;
+  font-size: 14px;
+}
+#theme {
+  font-size: 26px;
+}
+.hero {
+  text-align: center;
+  padding: 64px 0 58px;
+  background: radial-gradient(ellipse at 50% 20%, #8556ff17, transparent 65%);
+}
+.version,
+small {
+  font: 12px monospace;
+  letter-spacing: 0.08em;
+  color: var(--violet);
+}
+.version {
+  justify-content: center;
+  gap: 10px;
+}
+i {
+  width: 7px;
+  height: 7px;
+  background: #67e7ab;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #4fc897;
+}
+h1 {
+  font-size: clamp(50px, 7.4vw, 108px);
+  letter-spacing: -0.073em;
+  line-height: 1;
+  font-weight: 600;
+  margin: 26px 0 22px;
+}
+em {
+  color: var(--violet);
+  font-style: normal;
+}
+p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.hero p {
+  margin: 0 auto 28px;
+}
+.links {
+  justify-content: center;
+  gap: 12px;
+}
+.links > * {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px 21px;
+  font-weight: 600;
+}
+.cta,
+.cta:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.links > *:hover {
+  transform: translateY(-3px);
+}
+.switch {
+  gap: 5px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.switch button {
+  padding: 10px 16px;
+  border-radius: 9px;
+}
+.switch [aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--ink);
+}
+.switch a {
+  margin-left: auto;
+}
+.frame {
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: 23px;
+  background: var(--panel);
+  box-shadow: 0 -16px 95px #8f69ff12;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: min(820px, 89vh);
+  border: 0;
+  border-radius: 16px;
+  background: white;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line);
+}
+h2 {
+  font-size: clamp(35px, 4vw, 55px);
+  letter-spacing: -0.06em;
+  font-weight: 550;
+  margin: 12px 0;
+}
+.compare a,
+#install a {
+  color: var(--violet);
+}
+#install {
+  padding: 70px 0;
+}
+.code {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 20px;
+  margin: 20px auto;
+  border-radius: 14px;
+  justify-content: space-between;
+  gap: 12px;
+}
+pre {
+  overflow: auto;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.code button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 16px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+dialog {
+  width: min(980px, 94vw);
+  padding: 6px;
+  border: none;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 16px;
+}
+dialog::backdrop {
+  background: #000c;
+}
+video {
+  width: 100%;
+  display: block;
+  max-height: 80vh;
+}
+#close {
+  display: block;
+  margin-left: auto;
+  padding: 8px;
+}
+@media (max-width: 700px) {
+  header {
+    height: 64px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  nav a:first-child {
+    display: none;
+  }
+  nav {
+    gap: 8px;
+  }
+  .hero {
+    padding: 50px 0;
+  }
+  p {
+    font-size: 16px;
+  }
+  .links > * {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .switch button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .switch a {
+    font-size: 0;
+  }
+  .switch a:after {
+    content: "Open ↗";
+    font-size: 13px;
+  }
+  .compare {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 45px 0;
+  }
+  footer {
+    font-size: 12px;
+  }
+  .frame {
+    padding: 2px;
+  }
+  .code {
+    display: block;
+    padding-bottom: 16px;
+  }
+}

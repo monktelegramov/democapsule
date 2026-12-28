@@ -7,6 +7,7 @@ await build({
   publicDir: false,
   define: { "process.env.NODE_ENV": '"production"' },
   build: {
+    license: { fileName: "runtime-licenses.md" },
     lib: {
       entry: "packages/runtime/index.ts",
       formats: ["es"],

@@ -115,7 +115,8 @@ function Board() {
     }
   }
   // biome-ignore lint/correctness/useExhaustiveDependencies: Fetch the initial snapshot once on mount.
-useEffect(() => {void api();
+  useEffect(() => {
+    void api();
   }, []);
   function add(status = "Backlog") {
     select({
@@ -137,7 +138,8 @@ useEffect(() => {void api();
         <span>/</span>
         <Users size={16} /> Studio <ChevronRight size={14} />{" "}
         <strong>Launch</strong>
-        <button type="button"
+        <button
+          type="button"
           className="theme"
           aria-label="Toggle theme"
           onClick={() => theme(!dark)}
@@ -157,10 +159,18 @@ useEffect(() => {void api();
           </button>
         </div>
         <nav>
-          <button type="button" className={!list ? "active" : ""} onClick={() => view(false)}>
+          <button
+            type="button"
+            className={!list ? "active" : ""}
+            onClick={() => view(false)}
+          >
             <Columns3 /> Board
           </button>
-          <button type="button" className={list ? "active" : ""} onClick={() => view(true)}>
+          <button
+            type="button"
+            className={list ? "active" : ""}
+            onClick={() => view(true)}
+          >
             <List /> List
           </button>
           <label>
@@ -186,7 +196,10 @@ useEffect(() => {void api();
         </nav>
         {error && !edit && (
           <p role="alert">
-            {error} <button type="button" onClick={() => api()}>Refresh</button>
+            {error}{" "}
+            <button type="button" onClick={() => api()}>
+              Refresh
+            </button>
           </p>
         )}
         <div className={list ? "list" : "board"}>
@@ -226,12 +239,17 @@ useEffect(() => {void api();
                   />
                   {s}
                   <em>{rows.length}</em>
-                  <button type="button" aria-label={"Add to " + s} onClick={() => add(s)}>
+                  <button
+                    type="button"
+                    aria-label={"Add to " + s}
+                    onClick={() => add(s)}
+                  >
                     <Plus />
                   </button>
                 </h2>
                 {rows.map((t) => (
-                  <button type="button"
+                  <button
+                    type="button"
                     key={t.id}
                     className="task"
                     draggable
@@ -263,7 +281,11 @@ useEffect(() => {void api();
                   </button>
                 ))}
                 {!rows.length && (
-                  <button type="button" className="empty" onClick={() => add(s)}>
+                  <button
+                    type="button"
+                    className="empty"
+                    onClick={() => add(s)}
+                  >
                     <Plus />
                     Add a task
                   </button>
@@ -339,6 +361,3 @@ useEffect(() => {void api();
   );
 }
 createRoot(document.getElementById("root")!).render(<Board />);
-
-
-

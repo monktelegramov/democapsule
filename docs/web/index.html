@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DemoCapsule — Your app, without the backend</title>
+    <meta
+      name="description"
+      content="Build an interactive, static demo from a React + Vite REST app. Try a real task board or configure a 3D car in your browser."
+    />
+    <link href="./logo.svg" rel="icon" />
+    <link href="./style.css" rel="stylesheet" />
+    <script type="module" src="./page.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="./logo.svg" width="36" alt="" />DemoCapsule</a
+      >
+      <nav>
+        <a href="#install">Quick start</a
+        ><a href="https://github.com/monktelegramov/democapsule">GitHub ↗</a
+        ><button id="theme" aria-label="Toggle theme">☼</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <a
+          class="version"
+          href="https://github.com/monktelegramov/democapsule/releases/tag/v0.1.0"
+          ><i></i>v0.1.0　 /　REACT + VITE + REST</a
+        >
+        <h1>Turn your app into<br />a <em>live demo.</em></h1>
+        <p>
+          Keep your UI. Run the API in the browser.<br />No backend. No signup.
+        </p>
+        <div class="links">
+          <a id="open" class="cta" href="./kanban/">Try the board　↗</a
+          ><button id="watch">▷　Watch the test</button>
+        </div>
+      </section>
+      <div class="switch">
+        <button data-app="kanban" aria-pressed="true">01　Kanban</button
+        ><button data-app="supercar-store" aria-pressed="false">
+          02　3D configurator</button
+        ><a href="./kanban/" id="expand">Open full screen ↗</a>
+      </div>
+      <div class="frame">
+        <iframe title="Interactive demo" src="./kanban/"></iframe>
+      </div>
+      <section class="compare">
+        <div>
+          <small>01 / BEFORE</small>
+          <h2>Server on</h2>
+          <p>
+            The configurator posts orders to a local test API. Stop the server
+            and the endpoint goes away.
+          </p>
+        </div>
+        <div>
+          <small>02 / AFTER</small>
+          <h2>Static files only</h2>
+          <p>
+            MSW handles requests and IndexedDB keeps the order after reload.
+            Reset clears the simulated records.
+          </p>
+          <a href="./verification.json">See the recorded test results ↗</a>
+        </div>
+      </section>
+      <section id="install">
+        <small>QUICK START　/　NODE 24 LTS</small>
+        <h2>Run it locally</h2>
+        <p>Start the built-in example in an empty directory.</p>
+        <div class="code">
+          <pre>
+npm install -D https://github.com/monktelegramov/democapsule/releases/download/v0.1.0/democapsule-0.1.0.tgz
+npx democapsule demo</pre>
+          <button id="copy">Copy</button>
+        </div>
+        <a href="https://github.com/monktelegramov/democapsule#quick-start"
+          >Connect your own app ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      DemoCapsule　 /　 MIT
+      <a
+        href="https://github.com/monktelegramov/democapsule/blob/main/SECURITY.md"
+        >Security &amp; limits ↗</a
+      >
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">✕</button
+      ><video controls playsinline preload="none" src="./showcase.mp4"></video>
+    </dialog>
+  </body>
+</html>
