@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.democapsule/
+site/
+.env*
+*.zip
+*.tgz
+*.webm
+playwright-report/
+test-results/
+*.log

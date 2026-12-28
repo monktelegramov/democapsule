@@ -1,0 +1,39 @@
+{
+  "seed": 77,
+  "resources": {
+    "/api/orders": {
+      "fields": {
+        "id": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "wheels": {
+          "type": "string"
+        },
+        "trim": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "count": 0
+    }
+  },
+  "scenarios": {
+    "Default": {},
+    "Reserved": {
+      "/api/orders": [
+        {
+          "id": "1",
+          "color": "Glacier",
+          "wheels": "Aero",
+          "trim": "Touring",
+          "total": 148000
+        }
+      ]
+    }
+  }
+}

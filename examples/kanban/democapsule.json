@@ -1,0 +1,147 @@
+{
+  "seed": 77,
+  "resources": {
+    "/api/tasks": {
+      "fields": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string",
+          "choices": ["Design", "Research", "Content", "Product"]
+        },
+        "status": {
+          "type": "string",
+          "choices": ["Backlog", "In progress", "Review", "Done"]
+        },
+        "owner": {
+          "type": "string",
+          "choices": ["Mia", "Sam", "Leo"]
+        },
+        "priority": {
+          "type": "string",
+          "choices": ["Low", "Medium", "High"]
+        }
+      },
+      "count": 9
+    }
+  },
+  "scenarios": {
+    "Launch": {
+      "/api/tasks": [
+        {
+          "id": "1",
+          "title": "Map the onboarding flow",
+          "tag": "Design",
+          "status": "Backlog",
+          "owner": "Mia",
+          "priority": "High"
+        },
+        {
+          "id": "2",
+          "title": "Review the pricing model",
+          "tag": "Research",
+          "status": "Backlog",
+          "owner": "Sam",
+          "priority": "Medium"
+        },
+        {
+          "id": "3",
+          "title": "Draft launch email",
+          "tag": "Content",
+          "status": "Backlog",
+          "owner": "Leo",
+          "priority": "Low"
+        },
+        {
+          "id": "4",
+          "title": "Build the icon library",
+          "tag": "Design",
+          "status": "In progress",
+          "owner": "Leo",
+          "priority": "Medium"
+        },
+        {
+          "id": "5",
+          "title": "Prototype quick actions",
+          "tag": "Product",
+          "status": "In progress",
+          "owner": "Mia",
+          "priority": "High"
+        },
+        {
+          "id": "6",
+          "title": "Mobile navigation",
+          "tag": "Product",
+          "status": "Review",
+          "owner": "Sam",
+          "priority": "High"
+        },
+        {
+          "id": "7",
+          "title": "Test keyboard shortcuts",
+          "tag": "Research",
+          "status": "Review",
+          "owner": "Leo",
+          "priority": "Low"
+        },
+        {
+          "id": "8",
+          "title": "Finalize brand direction",
+          "tag": "Design",
+          "status": "Done",
+          "owner": "Mia",
+          "priority": "Medium"
+        },
+        {
+          "id": "9",
+          "title": "Write the release notes",
+          "tag": "Content",
+          "status": "Done",
+          "owner": "Sam",
+          "priority": "Low"
+        }
+      ]
+    },
+    "Sprint": {
+      "/api/tasks": [
+        {
+          "id": "2",
+          "title": "Review the pricing model",
+          "tag": "Research",
+          "status": "Backlog",
+          "owner": "Sam",
+          "priority": "Medium"
+        },
+        {
+          "id": "3",
+          "title": "Draft launch email",
+          "tag": "Content",
+          "status": "Backlog",
+          "owner": "Leo",
+          "priority": "Low"
+        },
+        {
+          "id": "4",
+          "title": "Build the icon library",
+          "tag": "Design",
+          "status": "In progress",
+          "owner": "Leo",
+          "priority": "Medium"
+        },
+        {
+          "id": "5",
+          "title": "Prototype quick actions",
+          "tag": "Product",
+          "status": "In progress",
+          "owner": "Mia",
+          "priority": "High"
+        }
+      ]
+    },
+    "Empty": {}
+  }
+}
